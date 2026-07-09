@@ -19,47 +19,49 @@ import { WorldScene } from './components/WorldScene'
 import { ModelViewer } from './components/ModelViewer'
 
 const hotspots = [
-  { id: 'movement', label: 'Movement', x: '24%', y: '45%', icon: Compass, blurb: 'Sprint, swim, and survive with confidence.' },
-  { id: 'inventory', label: 'Inventory', x: '47%', y: '58%', icon: Package, blurb: 'Hotbar and shortcuts that keep you efficient.' },
-  { id: 'crafting', label: 'Crafting', x: '69%', y: '38%', icon: Hammer, blurb: 'Core tools, stations, and progression loops.' },
-  { id: 'automation', label: 'Automation', x: '35%', y: '16%', icon: Sparkles, blurb: 'Hoppers, comparators, and sorter logic.' },
-  { id: 'survival', label: 'Survival', x: '79%', y: '66%', icon: Shield, blurb: 'Health, armor, and hunger on the move.' },
+  { id: 'movement', label: 'Movement', x: '24%', y: '45%', icon: Compass, blurb: 'Walk, sprint, jump, and swim while managing food, health, and armor in a real survival loop.' },
+  { id: 'inventory', label: 'Inventory', x: '47%', y: '58%', icon: Package, blurb: 'Use the hotbar for tools, food, blocks, and quick swaps during mining and combat.' },
+  { id: 'crafting', label: 'Crafting', x: '69%', y: '38%', icon: Hammer, blurb: 'Craft a Workbench, Furnace, and tools before you begin efficient ore processing.' },
+  { id: 'automation', label: 'Automation', x: '35%', y: '16%', icon: Sparkles, blurb: 'Use Hoppers, Redstone Dust, and Comparators to sort items and power contraptions.' },
+  { id: 'survival', label: 'Survival', x: '79%', y: '66%', icon: Shield, blurb: 'Track hunger, healing, armor, and mob threats to stay alive through the night.' },
 ]
 
 const items = [
-  { title: 'Crafting Table', category: 'Tools', description: 'Craft advanced gear and unlock your next milestone.', icon: Hammer },
-  { title: 'Furnace', category: 'Stations', description: 'Smelt ore and convert items into usable resources.', icon: FlaskConical },
-  { title: 'Iron Pickaxe', category: 'Tools', description: 'Break stone, ores, and deep terrain at speed.', icon: Layers3 },
-  { title: 'Bucket', category: 'Utility', description: 'Move water, lava, or milk without a full inventory mess.', icon: Droplets },
+  { title: 'Crafting Table', category: 'Core', description: 'Creates recipes for tools, weapons, armor, and basic blocks.', icon: Hammer },
+  { title: 'Furnace', category: 'Processing', description: 'Smelts ore into ingots and cooks food like beef, fish, and potatoes.', icon: FlaskConical },
+  { title: 'Iron Pickaxe', category: 'Tool', description: 'Breaks stone, ore, and other durable blocks efficiently.', icon: Layers3 },
+  { title: 'Bucket', category: 'Utility', description: 'Moves water and lava and is essential for early base building.', icon: Droplets },
+  { title: 'Redstone Dust', category: 'Automation', description: 'Carries power for pistons, lamps, doors, and repeaters.', icon: Sparkles },
+  { title: 'Hopper', category: 'Automation', description: 'Transfers items into containers and is the backbone of simple sorting systems.', icon: Package },
 ]
 
 const farms = [
   {
     title: 'Iron Farm',
-    summary: 'Compact layout for recurring iron output.',
-    details: 'Create a vertical chamber, keep hostiles away, and feed the processing line with hoppers.',
+    summary: 'Reliable iron from a controlled mob or village setup.',
+    details: 'Use a dark chamber, water flow, and a collection line to gather iron golems or villagers efficiently.',
   },
   {
     title: 'Crop Farm',
-    summary: 'Reliable food and renewable resources.',
-    details: 'Use irrigation, repeated rows, and a daylight harvest loop to keep your stockpile healthy.',
+    summary: 'Sustains food and renewable materials.',
+    details: 'Plant wheat, carrots, potatoes, or beetroots in rows with water access and a safe harvest routine.',
   },
   {
-    title: 'Gold Farm',
-    summary: 'High-value yield with careful mob control.',
-    details: 'Pair a darkened chamber with water channels and a central collection line for stable throughput.',
+    title: 'Sugar Cane / Bamboo Farm',
+    summary: 'A steady source of sugar and scaffolding materials.',
+    details: 'Grow on water with repeated harvesting, then use the output for paper, sugar, and building.',
   },
 ]
 
 const automation = [
-  { title: 'Hoppers', description: 'Move items between containers and stations with simple flow logic.' },
-  { title: 'Redstone', description: 'Power mechanisms, timers, and pulse-based automation systems.' },
-  { title: 'Comparators', description: 'Read container fullness and refine your item sorting flow.' },
+  { title: 'Hopper', description: 'Moves items from one inventory to another and feeds furnaces, chests, and farms.' },
+  { title: 'Redstone Dust', description: 'Carries power across short distances and activates mechanisms like doors and lamps.' },
+  { title: 'Comparator', description: 'Reads container fullness and is useful for sorting and automated redstone logic.' },
 ]
 
 const controls = [
-  { platform: 'PC', actions: ['W/A/S/D move', 'Shift sprint', 'Space jump', 'E open inventory'] },
-  { platform: 'Mobile', actions: ['Move joystick', 'Sprint button', 'Jump button', 'Inventory tap'] },
+  { platform: 'PC', actions: ['W/A/S/D move', 'Shift sprint', 'Space jump', 'E open inventory', 'F toggle item in hand'] },
+  { platform: 'Mobile', actions: ['Movement joystick', 'Sprint button', 'Jump button', 'Inventory tap', 'Hotbar swipe'] },
 ]
 
 function App() {
@@ -90,13 +92,13 @@ function App() {
             <div className="max-w-2xl space-y-3">
               <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-sm text-cyan-100">
                 <Sparkles size={16} />
-                Vibe Coding • Minecraft Technical & Survival Manual
+                Minecraft Survival & Technical Manual
               </div>
               <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-                Explore a cinematic survival handbook built for your next run.
+                A grounded survival guide for real Minecraft progression, automation, and farm planning.
               </h1>
               <p className="text-base text-slate-300 sm:text-lg">
-                Navigate the world like a living hub, then jump into movement, crafting, automation, and mode switching with immersive clarity.
+                Start from the basics of food and shelter, then move into mining, crafting, redstone, and efficient farm setups.
               </p>
             </div>
             <div className="rounded-3xl border border-white/15 bg-slate-950/40 px-4 py-3 text-sm text-slate-300 shadow-2xl shadow-slate-950/30">
@@ -104,7 +106,7 @@ function App() {
                 <Swords size={16} />
                 Survival Loop
               </div>
-              <p className="mt-2 max-w-xs">Gather, craft, eat, defend, and automate — all in one smooth flow.</p>
+              <p className="mt-2 max-w-xs">Gather, craft, eat, defend, and automate — the real loop that keeps a run alive.</p>
             </div>
           </div>
         </motion.header>
@@ -159,17 +161,17 @@ function App() {
             <section className="glass-panel rounded-[2rem] p-5">
               <div className="mb-4 flex items-center gap-2 text-cyan-100">
                 <HelpCircle size={18} />
-                Modern Core Mechanics
+                Core Mechanics That Matter
               </div>
               <div className="grid gap-3 text-sm text-slate-300">
                 <div className="rounded-2xl border border-white/10 bg-slate-950/35 p-3">
-                  <strong className="text-white">Movement:</strong> Walk, sprint, jump, and swim with smoother awareness in the wild.
+                  <strong className="text-white">Movement:</strong> Walking, sprinting, jumping, and swimming are all tied to food, stamina, and terrain.
                 </div>
                 <div className="rounded-2xl border border-white/10 bg-slate-950/35 p-3">
-                  <strong className="text-white">Inventory:</strong> Hotbar shortcuts and quick swaps keep survival loops fast.
+                  <strong className="text-white">Inventory:</strong> The hotbar is your real-time tool kit for mining, fighting, and building.
                 </div>
                 <div className="rounded-2xl border border-white/10 bg-slate-950/35 p-3">
-                  <strong className="text-white">Survival:</strong> Hunger, health, and armor are your pacing tools — not just stats.
+                  <strong className="text-white">Survival:</strong> Hunger, health, armor, and lighting all shape how long you survive each night.
                 </div>
               </div>
             </section>
@@ -231,7 +233,7 @@ function App() {
                           </div>
                           <div className="mt-3 h-32 rounded-2xl border border-white/10 bg-[radial-gradient(circle_at_top,rgba(65,134,144,0.4),transparent_70%),linear-gradient(135deg,#0e1a2c,#162b3f)]">
                             <div className="flex h-full items-center justify-center text-sm text-cyan-100">
-                              3D build diagram • {farm.title}
+                              Farm logic • {farm.title}
                             </div>
                           </div>
                         </motion.div>
@@ -288,11 +290,11 @@ function App() {
           <motion.section initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} className="glass-panel rounded-[2rem] p-5">
             <div className="mb-4 flex items-center gap-2 text-cyan-100">
               <Sparkles size={18} />
-              3D Model Viewer
+              Interactive Model Viewer
             </div>
             <ModelViewer mode="block" />
             <div className="mt-3 rounded-[1.2rem] border border-white/10 bg-slate-950/35 p-3 text-sm text-slate-300">
-              Inspect a polished showcase block with reflective materials and rotate the scene to reveal its form.
+              Rotate the scene to inspect a reflective block and imagine how it fits into a real build or redstone setup.
             </div>
           </motion.section>
         </section>
